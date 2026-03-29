@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise</title>
+    <style>
+        :root {
+            --bg-color: #fce4ec;
+            --envelope-color: #f06292;
+            --envelope-dark: #d81b60;
+            --paper-color: #ffffff;
+            --text-color: #444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-10px);
+        }
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: var(--envelope-color);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    overflow: hidden; /* This stays here for the 'closed' state */
+}
+
+        /* The Top Flap */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 4;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid var(--envelope-dark);
+            transform-origin: top;
+            transition: transform 0.5s 0.3s;
+        }
+
+        /* The Front Pocket - This keeps the paper hidden */
+        .front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-right: 150px solid var(--envelope-color);
+            border-bottom: 100px solid var(--envelope-dark);
+            border-left: 150px solid var(--envelope-color);
+            border-top: 100px solid transparent;
+            z-index: 3;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+.paper {
+    position: absolute;
+    /* Change from 10px to -60px to hide the taller paper */
+    bottom: -60px; 
+    left: 25px;
+    width: 250px;
+    height: auto;
+    min-height: 180px;
+    background: var(--paper-color);
+    padding: 20px;
+    box-sizing: border-box;
+    transition: transform 0.8s ease-in-out;
+    z-index: 2;
+    border-radius: 5px;
+    box-shadow: 0 -5px 10px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+        .paper h2 {
+            font-size: 1.2rem;
+            color: var(--envelope-dark);
+            margin-bottom: 10px;
+        }
+
+        .paper p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: var(--text-color);
+        }
+
+        /* Opening Animations */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+.envelope-wrapper.open .paper {
+    transform: translateY(-220px);
+}
+
+        .instruction {
+            position: absolute;
+            bottom: -50px;
+            width: 100%;
+            text-align: center;
+            color: var(--envelope-dark);
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" onclick="openLetter()">
+        <div class="envelope">
+            <div class="paper">
+                <h2>Hello Pretty Cupcake ✨</h2>
+                <p>
+                    HAYAAN MO NA ISAVE KO <br>
+                    KA GANDA GANDA E <br><br>
+                    <b>SIGE NA PLEASEE HAHAHAHA</b>
+                </p>
+            </div>
+            <div class="front"></div>
+        </div>
+        <div class="instruction">CLICK TO OPEN</div>
+    </div>
+
+<script>
+    function openLetter() {
+        const wrapper = document.querySelector('.envelope-wrapper');
+        const envelope = document.querySelector('.envelope');
+        const paper = document.querySelector('.paper');
+        const instruction = document.querySelector('.instruction');
+        
+        wrapper.classList.toggle('open');
+        
+        if (wrapper.classList.contains('open')) {
+            instruction.style.opacity = "0";
+            
+            // Allow the paper to stick out of the top
+            envelope.style.overflow = "visible";
+            
+            setTimeout(() => {
+                paper.style.zIndex = "10";
+            }, 300);
+        } else {
+            instruction.style.opacity = "1";
+            
+            // Wait for the paper to slide back down before hiding it again
+            setTimeout(() => {
+                envelope.style.overflow = "hidden";
+            }, 800);
+            
+            paper.style.zIndex = "2";
+        }
+    }
+</script>
+
+</body>
+</html>
